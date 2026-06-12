@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICA IMPORTS — Brand & Design System Preview</title>
+
+<!-- Tipografía oficial: Sora (heading) + Inter (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Tailwind CDN para preview standalone -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        heading: ['Sora', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      colors: {
+        navy: {
+          deep: '#0a1628',
+          mid: '#0e2338',
+          light: '#1a3450',
+        },
+      },
+      boxShadow: {
+        'glass-light': '0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.1)',
+        'glass-dark': '0 24px 48px -12px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08)',
+        'glass-hover': '0 32px 64px -16px rgba(14,165,233,0.4), inset 0 1px 0 rgba(255,255,255,0.15)',
+        'neo': '6px 6px 14px rgba(0,0,0,0.07), -6px -6px 14px rgba(255,255,255,0.9)',
+        'neo-lg': '10px 10px 24px rgba(0,0,0,0.09), -10px -10px 24px rgba(255,255,255,0.95)',
+        'glow-sky': '0 0 40px rgba(14,165,233,0.4)',
+      },
+    }
+  }
+}
+</script>
+
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  h1, h2, h3, h4 { font-family: 'Sora', 'Inter', sans-serif; }
+
+  /* Smooth scroll */
+  html { scroll-behavior: smooth; }
+
+  /* Background con depth real para hero */
+  .hero-bg {
+    background:
+      radial-gradient(ellipse at top right, rgba(14, 165, 233, 0.15), transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(37, 99, 235, 0.12), transparent 50%),
+      linear-gradient(135deg, #0a1628 0%, #0e2338 50%, #0a1628 100%);
+  }
+
+  /* Noise overlay sutil para premium feel */
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animated gradient mesh */
+  @keyframes meshFlow {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -30px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.95); }
+  }
+  .mesh-blob {
+    animation: meshFlow 20s ease-in-out infinite;
+  }
+
+  /* Glass card real */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-card-light {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+  }
+
+  /* Hover lift */
+  .lift-on-hover {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .lift-on-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 32px 64px -16px rgba(14, 165, 233, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0a1628; }
+  ::-webkit-scrollbar-thumb { background: rgba(14, 165, 233, 0.3); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(14, 165, 233, 0.5); }
+</style>
+</head>
+<body class="bg-[#0a1628] text-white antialiased">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     TOP NAV — Glass floating
+═══════════════════════════════════════════════════════════════════ -->
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 glass-card rounded-2xl px-4 py-2 flex items-center gap-3 shadow-glass-dark">
+  <div class="w-9 h-9 bg-gradient-to-br from-sky-400 to-blue-600 rounded-xl flex items-center justify-center shadow-glow-sky">
+    <span class="text-white font-black text-xs font-heading">ICA</span>
+  </div>
+  <div class="hidden md:block">
+    <div class="font-heading font-bold text-sm">ICA IMPORTS</div>
+    <div class="text-[10px] tracking-[0.15em] text-white/50 uppercase">Brand Preview</div>
+  </div>
+  <div class="hidden md:flex items-center gap-1 ml-4">
+    <a href="#brand" class="px-3 py-1.5 text-xs text-white/70 hover:text-white rounded-lg transition">Brand</a>
+    <a href="#colors" class="px-3 py-1.5 text-xs text-white/70 hover:text-white rounded-lg transition">Colors</a>
+    <a href="#type" class="px-3 py-1.5 text-xs text-white/70 hover:text-white rounded-lg transition">Type</a>
+    <a href="#components" class="px-3 py-1.5 text-xs text-white/70 hover:text-white rounded-lg transition">Components</a>
+    <a href="#hero" class="px-3 py-1.5 text-xs text-white/70 hover:text-white rounded-lg transition">Hero</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     HERO SHOWCASE — Glass real con depth layers
+═══════════════════════════════════════════════════════════════════ -->
+<section id="hero" class="relative min-h-screen hero-bg noise-overlay overflow-hidden flex items-center pt-24 pb-16">
+
+  <!-- Animated gradient blobs -->
+  <div class="mesh-blob absolute top-20 right-10 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl"></div>
+  <div class="mesh-blob absolute bottom-20 left-10 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl" style="animation-delay: -10s;"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6 w-full">
+
+    <!-- Eyebrow -->
+    <div class="inline-flex items-center gap-2 glass-card rounded-full px-4 py-1.5 mb-6">
+      <div class="w-1.5 h-1.5 bg-sky-400 rounded-full animate-pulse"></div>
+      <span class="text-xs tracking-[0.15em] uppercase text-white/80">Brand · Design System · 2026</span>
+    </div>
+
+    <h1 class="font-heading text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.05] mb-6">
+      Tu primera importación<br>
+      <span class="gradient-text">en 90 días.</span>
+    </h1>
+
+    <p class="text-white/60 text-base md:text-lg max-w-2xl mb-8 leading-relaxed">
+      Aprende a importar desde China con acompañamiento real. Mentoría, logística y un equipo detrás de tu primera operación. Programa probado por 200+ alumnos.
+    </p>
+
+    <div class="flex flex-wrap gap-3">
+      <button class="group bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold px-7 py-3.5 rounded-2xl text-sm transition-all shadow-glow-sky hover:shadow-[0_0_60px_rgba(14,165,233,0.6)]">
+        Aplicar al programa
+        <span class="inline-block ml-1 group-hover:translate-x-1 transition-transform">→</span>
+      </button>
+      <button class="glass-card text-white/90 hover:text-white font-semibold px-7 py-3.5 rounded-2xl text-sm transition-all hover:bg-white/[0.08]">
+        Ver cómo funciona
+      </button>
+    </div>
+
+    <!-- Stats inline -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-3xl">
+      <div class="glass-card rounded-2xl p-4">
+        <div class="font-heading text-3xl md:text-4xl font-extrabold gradient-text">200+</div>
+        <div class="text-xs text-white/50 mt-1">Importaciones</div>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <div class="font-heading text-3xl md:text-4xl font-extrabold gradient-text">5+</div>
+        <div class="text-xs text-white/50 mt-1">Años</div>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <div class="font-heading text-3xl md:text-4xl font-extrabold gradient-text">99%</div>
+        <div class="text-xs text-white/50 mt-1">Satisfacción</div>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <div class="font-heading text-3xl md:text-4xl font-extrabold gradient-text">&lt;24h</div>
+        <div class="text-xs text-white/50 mt-1">Respuesta</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 text-xs flex flex-col items-center gap-2 animate-bounce">
+    <span class="tracking-[0.2em]">SCROLL</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     BRAND IDENTITY
+═══════════════════════════════════════════════════════════════════ -->
+<section id="brand" class="py-24 bg-[#0e2338] relative">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="text-sky-400 text-xs font-semibold tracking-[0.2em] uppercase mb-3">01 · Brand Identity</p>
+    <h2 class="font-heading text-4xl md:text-6xl font-extrabold mb-4">Quiénes somos</h2>
+    <p class="text-white/60 max-w-2xl mb-12">La entidad legal vs la marca comercial. Esta distinción rige todo el copy del sitio y la documentación legal.</p>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass-card rounded-3xl p-8 lift-on-hover">
+        <div class="text-xs text-sky-400 font-semibold tracking-[0.15em] uppercase mb-2">Entidad legal</div>
+        <h3 class="font-heading text-3xl font-bold mb-4">ICA IMPORTS LLC</h3>
+        <ul class="text-white/70 text-sm space-y-2">
+          <li>📍 1000 Brickell Avenue, Miami, FL 33131</li>
+          <li>🏛️ Limited Liability Company (Florida)</li>
+          <li>📞 +502 4747-7834</li>
+          <li>✉️ soporte@importaconash.com</li>
+        </ul>
+      </div>
+
+      <div class="glass-card rounded-3xl p-8 lift-on-hover">
+        <div class="text-xs text-sky-400 font-semibold tracking-[0.15em] uppercase mb-2">Marca comercial</div>
+        <h3 class="font-heading text-3xl font-bold mb-4">Importa con Ashley</h3>
+        <ul class="text-white/70 text-sm space-y-2">
+          <li>🌐 importaconash.com</li>
+          <li>🎯 Mentoría de importación China → LATAM</li>
+          <li>📦 Servicios logísticos + educación</li>
+          <li>🚫 NO vende productos físicos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     COLORS
+═══════════════════════════════════════════════════════════════════ -->
+<section id="colors" class="py-24 bg-[#0a1628] relative">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="text-sky-400 text-xs font-semibold tracking-[0.2em] uppercase mb-3">02 · Color Palette</p>
+    <h2 class="font-heading text-4xl md:text-6xl font-extrabold mb-4">Azul océano</h2>
+    <p class="text-white/60 max-w-2xl mb-12">Paleta principal centrada en tonos sky/blue. Pensada para glass real sobre fondos navy y para alta legibilidad en gradientes premium.</p>
+
+    <!-- Primary palette -->
+    <div class="mb-12">
+      <h3 class="font-heading text-sm tracking-[0.15em] uppercase text-white/50 mb-4">Primary — Sky/Blue</h3>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div class="rounded-2xl overflow-hidden lift-on-hover">
+          <div class="h-24 bg-sky-400 flex items-end p-3"><span class="text-navy-deep font-bold text-xs">sky-400</span></div>
+          <div class="bg-white/5 p-3 text-xs"><div class="font-mono">#38bdf8</div><div class="text-white/40 mt-1">Highlights, accents</div></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden lift-on-hover">
+          <div class="h-24 bg-sky-500 flex items-end p-3"><span class="text-white font-bold text-xs">sky-500</span></div>
+          <div class="bg-white/5 p-3 text-xs"><div class="font-mono">#0ea5e9</div><div class="text-white/40 mt-1">PRIMARY · CTAs</div></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden lift-on-hover">
+          <div class="h-24 bg-sky-600 flex items-end p-3"><span class="text-white font-bold text-xs">sky-600</span></div>
+          <div class="bg-white/5 p-3 text-xs"><div class="font-mono">#0284c7</div><div class="text-white/40 mt-1">Primary hover</div></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden lift-on-hover">
+          <div class="h-24 bg-blue-600 flex items-end p-3"><span class="text-white font-bold text-xs">blue-600</span></div>
+          <div class="bg-white/5 p-3 text-xs"><div class="font-mono">#2563eb</div><div class="text-white/40 mt-1">Gradient end</div></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden lift-on-hover">
+          <div class="h-24 bg-gradient-to-br from-sky-400 to-blue-600 flex items-end p-3"><span class="text-white font-bold text-xs">Gradient</span></div>
+          <div class="bg-white/5 p-3 text-xs"><div class="font-mono">sky-400 → blue-600</div><div class="text-white/40 mt-1">Hero · Logo · CTAs</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neutral palette -->
+    <div class="mb-12">
+      <h3 class="font-heading text-sm tracking-[0.15em] uppercase text-white/50 mb-4">Neutral — Navy/Background</h3>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div class="rounded-2xl overflow-hidden lift-on-hover">
+          <div class="h-24 bg-[#0a1628] border border-white/10 flex items-end p-3"><span class="text-white font-bold text-xs">navy-deep</span></div>
+          <div class="bg-white/5 p-3 text-xs"><div class="font-mono">#0a1628</div><div class="text-white/40 mt-1">Hero · Footer bg</div></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden lift-on-hover">
+          <div class="h-24 bg-[#0e2338] flex items-end p-3"><span class="text-white font-bold text-xs">navy-mid</span></div>
+          <div class="bg-white/5 p-3 text-xs"><div class="font-mono">#0e2338</div><div class="text-white/40 mt-1">Section bg dark</div></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden lift-on-hover">
+          <div class="h-24 bg-slate-900 flex items-end p-3"><span class="text-white font-bold text-xs">slate-900</span></div>
+          <div class="bg-white/5 p-3 text-xs"><div class="font-mono">#0f172a</div><div class="text-white/40 mt-1">Overlays · Text</div></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden lift-on-hover">
+          <div class="h-24 bg-[#eef1f6] flex items-end p-3"><span class="text-navy-deep font-bold text-xs">light-bg</span></div>
+          <div class="bg-white/5 p-3 text-xs"><div class="font-mono">#eef1f6</div><div class="text-white/40 mt-1">Section bg light</div></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden lift-on-hover">
+          <div class="h-24 bg-white flex items-end p-3"><span class="text-navy-deep font-bold text-xs">white</span></div>
+          <div class="bg-white/5 p-3 text-xs"><div class="font-mono">#ffffff</div><div class="text-white/40 mt-1">Light cards bg</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Glass tokens -->
+    <div>
+      <h3 class="font-heading text-sm tracking-[0.15em] uppercase text-white/50 mb-4">Glass — Translucencia real</h3>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-white/[0.04] backdrop-blur-2xl border border-white/[0.08] p-6 shadow-glass-dark">
+          <div class="text-xs text-sky-400 font-mono mb-2">white/[0.04]</div>
+          <div class="font-heading font-bold mb-1">Glass deep</div>
+          <div class="text-white/60 text-sm">Para cards sobre fondo oscuro. Muy translúcida, máxima elegancia.</div>
+        </div>
+        <div class="rounded-2xl bg-white/[0.08] backdrop-blur-2xl border border-white/[0.12] p-6 shadow-glass-dark">
+          <div class="text-xs text-sky-400 font-mono mb-2">white/[0.08]</div>
+          <div class="font-heading font-bold mb-1">Glass hover</div>
+          <div class="text-white/60 text-sm">Estado hover/active de las cards. Subtle pero perceptible.</div>
+        </div>
+        <div class="rounded-2xl bg-white/60 backdrop-blur-2xl border border-white/70 p-6 shadow-neo">
+          <div class="text-xs text-sky-700 font-mono mb-2">white/60</div>
+          <div class="font-heading font-bold text-navy-deep mb-1">Glass light</div>
+          <div class="text-slate-600 text-sm">Para secciones con fondo claro (#eef1f6).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     TYPOGRAPHY
+═══════════════════════════════════════════════════════════════════ -->
+<section id="type" class="py-24 bg-[#0e2338]">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="text-sky-400 text-xs font-semibold tracking-[0.2em] uppercase mb-3">03 · Typography</p>
+    <h2 class="font-heading text-4xl md:text-6xl font-extrabold mb-4">Sora + Inter</h2>
+    <p class="text-white/60 max-w-2xl mb-12">Combinación elegida. Sora para títulos (geométrica moderna), Inter para body (legibilidad perfecta). Cargadas desde Google Fonts.</p>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+
+      <!-- Sora showcase -->
+      <div class="glass-card rounded-3xl p-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <div class="text-xs text-sky-400 font-mono">font-heading</div>
+            <div class="font-heading text-2xl font-bold">Sora</div>
+          </div>
+          <a href="https://fonts.google.com/specimen/Sora" target="_blank" class="text-xs text-sky-400 hover:underline">Google Fonts ↗</a>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <div class="text-xs text-white/40 mb-1">Hero H1 — 800 / 80px</div>
+            <div class="font-heading text-6xl font-extrabold leading-[1.05]">Importa con confianza.</div>
+          </div>
+          <div>
+            <div class="text-xs text-white/40 mb-1">Section H2 — 800 / 48px</div>
+            <div class="font-heading text-4xl font-extrabold">Quiénes somos.</div>
+          </div>
+          <div>
+            <div class="text-xs text-white/40 mb-1">Card H3 — 700 / 24px</div>
+            <div class="font-heading text-2xl font-bold">Programa formativo</div>
+          </div>
+          <div>
+            <div class="text-xs text-white/40 mb-1">Eyebrow — 600 / 14px / tracking 0.15em</div>
+            <div class="font-heading text-sm font-semibold tracking-[0.15em] uppercase text-sky-400">Nuestro equipo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inter showcase -->
+      <div class="glass-card rounded-3xl p-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <div class="text-xs text-sky-400 font-mono">font-sans</div>
+            <div class="font-heading text-2xl font-bold">Inter</div>
+          </div>
+          <a href="https://fonts.google.com/specimen/Inter" target="_blank" class="text-xs text-sky-400 hover:underline">Google Fonts ↗</a>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <div class="text-xs text-white/40 mb-1">Body large — 400 / 18px</div>
+            <p class="text-lg leading-relaxed text-white/80">Aprende a importar desde China con acompañamiento real. Mentoría y logística en un solo lugar.</p>
+          </div>
+          <div>
+            <div class="text-xs text-white/40 mb-1">Body — 400 / 16px</div>
+            <p class="text-base leading-relaxed text-white/70">Programa de 90 días con clases en vivo, agente de compras en China incluido y un equipo del éxito acompañándote desde el día uno.</p>
+          </div>
+          <div>
+            <div class="text-xs text-white/40 mb-1">Body small — 400 / 14px</div>
+            <p class="text-sm text-white/60">200+ importaciones completadas. 5+ años de experiencia.</p>
+          </div>
+          <div>
+            <div class="text-xs text-white/40 mb-1">Caption — 500 / 12px</div>
+            <p class="text-xs font-medium text-white/50">© 2026 ICA IMPORTS. Todos los derechos reservados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     COMPONENTS
+═══════════════════════════════════════════════════════════════════ -->
+<section id="components" class="py-24 bg-[#0a1628]">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="text-sky-400 text-xs font-semibold tracking-[0.2em] uppercase mb-3">04 · Components</p>
+    <h2 class="font-heading text-4xl md:text-6xl font-extrabold mb-4">Building blocks</h2>
+    <p class="text-white/60 max-w-2xl mb-12">Los componentes core que se van a reutilizar en toda la landing y en futuras landings del ecosistema ICA.</p>
+
+    <!-- Buttons -->
+    <div class="mb-12">
+      <h3 class="font-heading text-sm tracking-[0.15em] uppercase text-white/50 mb-4">Buttons</h3>
+      <div class="flex flex-wrap gap-3">
+        <button class="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold px-7 py-3.5 rounded-2xl text-sm transition-all shadow-glow-sky">
+          Primary CTA →
+        </button>
+        <button class="glass-card text-white/90 hover:text-white font-semibold px-7 py-3.5 rounded-2xl text-sm transition-all hover:bg-white/[0.08]">
+          Secondary glass
+        </button>
+        <button class="bg-white/[0.04] hover:bg-white/[0.08] text-white/80 hover:text-white font-medium px-6 py-3 rounded-xl text-sm transition-all border border-white/[0.06]">
+          Ghost
+        </button>
+        <button class="text-sky-400 hover:text-sky-300 font-semibold text-sm px-3 py-2 transition-all">
+          Text link →
+        </button>
+      </div>
+    </div>
+
+    <!-- Member cards -->
+    <div class="mb-12">
+      <h3 class="font-heading text-sm tracking-[0.15em] uppercase text-white/50 mb-4">Member cards (Sección Nosotros)</h3>
+      <div class="grid md:grid-cols-2 gap-4 max-w-3xl">
+        <div class="glass-card rounded-2xl p-6 lift-on-hover">
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-glow-sky">
+              <span class="font-heading font-black text-white text-2xl">G</span>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-xl">Gabriel</h4>
+              <p class="text-sky-400 text-xs font-semibold mt-0.5">Cofundador & CEO</p>
+              <p class="text-white/60 text-sm mt-2">Lidera la operación logística y la estrategia comercial.</p>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 lift-on-hover">
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-glow-sky">
+              <span class="font-heading font-black text-white text-2xl">A</span>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-xl">Ashley</h4>
+              <p class="text-sky-400 text-xs font-semibold mt-0.5">Cofundadora & Mentora</p>
+              <p class="text-white/60 text-sm mt-2">Cara comercial y mentora principal del programa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-xs text-white/40 mt-3 italic">⚠️ Avatares con iniciales son placeholder. Stripe requiere foto real. Tenemos Soul Ashley entrenado (ID guardado en DESIGN_SYSTEM.md) listo para reemplazar.</p>
+    </div>
+
+    <!-- Feature cards -->
+    <div class="mb-12">
+      <h3 class="font-heading text-sm tracking-[0.15em] uppercase text-white/50 mb-4">Feature cards (Programa)</h3>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-6 lift-on-hover">
+          <div class="inline-flex items-center gap-1 text-[10px] text-sky-400 font-semibold tracking-[0.15em] uppercase px-2 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 mb-4">Programa</div>
+          <h4 class="font-heading font-bold text-2xl leading-tight">Tu primera importación <span class="gradient-text">en 90 días.</span></h4>
+          <p class="text-white/60 text-sm mt-4">Mentoría práctica: no terminás con un diploma, terminás con tu producto importado.</p>
+          <ul class="mt-4 space-y-2 text-white/70 text-sm">
+            <li class="flex items-center gap-2">✓ Clases en vivo 2 veces / semana</li>
+            <li class="flex items-center gap-2">✓ 1:1 con Ashley en pasos clave</li>
+            <li class="flex items-center gap-2">✓ Comunidad privada</li>
+          </ul>
+        </div>
+        <div class="glass-card rounded-2xl p-6 lift-on-hover">
+          <div class="inline-flex items-center gap-1 text-[10px] text-sky-400 font-semibold tracking-[0.15em] uppercase px-2 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 mb-4">Acompañamiento</div>
+          <h4 class="font-heading font-bold text-2xl leading-tight">Nunca importás <span class="gradient-text">solo.</span></h4>
+          <p class="text-white/60 text-sm mt-4">Un agente de compras en China cotiza tus productos y el Departamento del Éxito te sigue desde el día 1.</p>
+          <ul class="mt-4 space-y-2 text-white/70 text-sm">
+            <li class="flex items-center gap-2">✓ Agente de compras China</li>
+            <li class="flex items-center gap-2">✓ Cotización incluida</li>
+            <li class="flex items-center gap-2">✓ Dpto del Éxito dedicado</li>
+          </ul>
+        </div>
+        <div class="glass-card rounded-2xl p-6 lift-on-hover">
+          <div class="inline-flex items-center gap-1 text-[10px] text-sky-400 font-semibold tracking-[0.15em] uppercase px-2 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 mb-4">Logística</div>
+          <h4 class="font-heading font-bold text-2xl leading-tight">De China <span class="gradient-text">a tu puerta.</span></h4>
+          <p class="text-white/60 text-sm mt-4">Servicio de consolidado de carga y acompañamiento aduanero — importás bajo tu propio perfil.</p>
+          <ul class="mt-4 space-y-2 text-white/70 text-sm">
+            <li class="flex items-center gap-2">✓ Consolidado China → América</li>
+            <li class="flex items-center gap-2">✓ Aduanas guiadas</li>
+            <li class="flex items-center gap-2">✓ Tracking del embarque</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Asset showcase -->
+    <div>
+      <h3 class="font-heading text-sm tracking-[0.15em] uppercase text-white/50 mb-4">Assets generados con Higgsfield</h3>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl overflow-hidden lift-on-hover">
+          <div class="aspect-video bg-gradient-to-br from-amber-500/20 to-sky-500/20 flex items-center justify-center text-4xl">🌅</div>
+          <div class="p-4">
+            <div class="font-heading font-bold text-sm">Hero A — Golden Hour</div>
+            <div class="text-xs text-white/50 mt-1">Drone aéreo portacontenedores, vibe documental</div>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden lift-on-hover">
+          <div class="aspect-video bg-gradient-to-br from-cyan-500/20 to-blue-600/20 flex items-center justify-center text-4xl">💎</div>
+          <div class="p-4">
+            <div class="font-heading font-bold text-sm">Hero B — Tech Cyan</div>
+            <div class="text-xs text-white/50 mt-1">Contenedores → río de luz, Apple keynote vibe</div>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden lift-on-hover">
+          <div class="aspect-video bg-gradient-to-br from-navy-deep to-sky-500/30 flex items-center justify-center text-4xl">🗺️</div>
+          <div class="p-4">
+            <div class="font-heading font-bold text-sm">Hero C — Mapa Animado</div>
+            <div class="text-xs text-white/50 mt-1">Rutas China→LATAM iluminándose, data-viz</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Soul Ashley test render -->
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl overflow-hidden lift-on-hover">
+          <img src="/ashley-soul-test.png" alt="Ashley generated with Soul" class="w-full aspect-video object-cover">
+          <div class="p-4">
+            <div class="font-heading font-bold text-sm flex items-center gap-2">Test anchor — Ashley en oficina Miami <span class="text-emerald-400">●</span></div>
+            <div class="text-xs text-white/50 mt-1">Generado con Soul Cinematic · Golden hour · Skyline Brickell</div>
+            <div class="text-xs text-white/40 mt-1">~25 créditos · 16:9 · 2K quality</div>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-sky-400 flex flex-col justify-center">
+          <div class="font-heading font-bold text-sm flex items-center gap-2 mb-2">Soul Ashley entrenado <span class="text-emerald-400">●</span> <span class="text-xs text-emerald-400">listo</span></div>
+          <div class="text-xs text-white/60 mb-2">Referencia ID:</div>
+          <div class="text-xs font-mono text-sky-400 break-all mb-3">8fb58e0b-a5fa-415f-8d08-14b57c0b8600</div>
+          <div class="text-xs text-white/50">Modelo: <code class="font-mono text-sky-300">soul-cinematic</code></div>
+          <div class="text-xs text-white/50">Entrenado con: 6 fotos HD (2160×3216)</div>
+          <div class="text-xs text-white/50">Estado: Reusable en cualquier generación</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     FOOTER MOCK
+═══════════════════════════════════════════════════════════════════ -->
+<footer class="py-16 bg-[#0a1628] border-t border-white/[0.06]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-sky-400 to-blue-600 rounded-xl flex items-center justify-center shadow-glow-sky">
+          <span class="text-white font-black text-sm font-heading">ICA</span>
+        </div>
+        <div>
+          <div class="font-heading font-bold">ICA IMPORTS</div>
+          <div class="text-[10px] tracking-[0.15em] text-white/50 uppercase">Mentoría · Logística</div>
+        </div>
+      </div>
+      <div class="text-xs text-white/50">© 2026 ICA IMPORTS. Todos los derechos reservados.</div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-white/[0.06] text-center">
+      <div class="text-[10px] tracking-[0.15em] uppercase text-white/40 mb-2">Brand Preview · Generated 2026-06-12</div>
+      <div class="text-xs text-white/30">Fonts: Sora + Inter (Google Fonts) · Palette: Sky/Blue Ocean · Glass: backdrop-blur-2xl + bg-white/[0.04]</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
